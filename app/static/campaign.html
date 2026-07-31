@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>参与抽奖</title>
+  <link rel="stylesheet" href="/static/styles.css?v=20260731-2">
+</head>
+<body class="public-body">
+  <main class="public-shell">
+    <header class="public-header"><div class="brand"><span class="brand-mark small">L</span><strong>LuckyOps</strong></div><span id="statusBadge" class="status-badge">加载中</span></header>
+    <section class="campaign-intro">
+      <span id="modeLabel" class="eyebrow"></span>
+      <h1 id="campaignTitle">正在加载活动</h1>
+      <p id="campaignDescription"></p>
+      <div id="campaignMeta" class="public-meta"></div>
+    </section>
+    <section class="participate-panel">
+      <div id="joinSection">
+        <h2 id="joinTitle">准备抽奖</h2>
+        <p id="joinHint" class="helper"></p>
+        <form id="joinForm" class="join-form">
+          <button id="drawButton" class="primary wide draw-button" type="submit">立即抽奖</button>
+          <div id="joinError" class="form-error"></div>
+        </form>
+      </div>
+      <div id="resultSection" class="result-section hidden"></div>
+    </section>
+  </main>
+  <script src="/static/campaign.js?v=20260731-7" defer></script>
+</body>
+</html>

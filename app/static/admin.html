@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>抽奖管理台</title>
+  <link rel="stylesheet" href="/static/styles.css?v=20260731-2">
+</head>
+<body class="admin-body">
+  <div id="loginView" class="login-shell">
+    <form id="loginForm" class="login-panel">
+      <div class="brand-mark">L</div>
+      <h1>抽奖管理台</h1>
+      <p>输入管理员令牌进入控制台</p>
+      <label>管理员令牌<input id="tokenInput" type="password" autocomplete="current-password" required></label>
+      <button class="primary wide" type="submit">登录</button>
+      <div id="loginError" class="form-error"></div>
+    </form>
+  </div>
+
+  <div id="appView" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark small">L</span><strong>LuckyOps</strong></div>
+      <nav><button class="nav-item active">活动管理</button></nav>
+      <button id="logoutBtn" class="nav-item bottom">退出登录</button>
+    </aside>
+    <main class="main-content">
+      <header class="page-header">
+        <div><span class="eyebrow">运营工作台</span><h1>抽奖活动</h1></div>
+        <div class="page-actions"><button id="clearDataBtn" class="danger">清空数据</button><button id="newCampaignBtn" class="primary">＋ 新建活动</button></div>
+      </header>
+      <section id="summary" class="summary-grid"></section>
+      <section class="content-section">
+        <div class="section-heading">
+          <div><h2>全部活动</h2><p id="listMeta">正在加载</p></div>
+          <button id="refreshBtn" class="icon-button" title="刷新">↻</button>
+        </div>
+        <div id="campaignList" class="campaign-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="createDialog">
+    <form id="createForm" class="dialog-content">
+      <div class="dialog-header"><div><span class="eyebrow">第一步</span><h2>创建抽奖活动</h2></div><button type="button" class="close-btn" data-close="createDialog">×</button></div>
+      <div class="form-grid">
+        <label class="span-2">活动名称<input name="title" maxlength="160" required placeholder="例如：七月客户答谢抽奖"></label>
+        <label>参与链接标识（可选）<input name="slug" maxlength="80" placeholder="留空自动生成"></label>
+        <label>开奖模式<select name="mode" id="modeSelect"><option value="instant">即抽即发</option><option value="participant_count">达到人数统一开奖</option><option value="end_time">指定时间统一开奖</option></select></label>
+        <label id="instantBasisField">即时抽奖控制方式<select id="instantBasis"><option value="participant_target">按总参与人数</option><option value="end_time">按总时间</option></select></label>
+        <p id="modeHint" class="mode-hint span-2"></p>
+        <label id="targetField" class="hidden"><span id="targetLabel">目标参与人数</span><input name="participant_target" type="number" min="1"></label>
+        <label id="prizeCountField">中奖份数<input name="prize_count" type="number" min="1"></label>
+        <label id="endTimeField" class="hidden span-2">结束时间<input name="end_time" type="datetime-local"></label>
+        <label class="span-2">活动说明<textarea name="description" rows="3" maxlength="2000" placeholder="向参与者说明活动规则或注意事项"></textarea></label>
+      </div>
+      <div id="createError" class="form-error"></div>
+      <div class="dialog-actions"><button type="button" class="secondary" data-close="createDialog">取消</button><button class="primary" type="submit">创建并导入奖品</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="detailDialog" class="detail-dialog">
+    <div class="dialog-content"><div class="dialog-header"><div><span class="eyebrow">活动详情</span><h2 id="detailTitle"></h2></div><button type="button" class="close-btn" data-close="detailDialog">×</button></div><div id="detailContent"></div></div>
+  </dialog>
+
+  <dialog id="importDialog">
+    <form id="importForm" class="dialog-content">
+      <div class="dialog-header"><div><span class="eyebrow">奖品库存</span><h2>导入奖品</h2></div><button type="button" class="close-btn" data-close="importDialog">×</button></div>
+      <p class="helper">支持 TXT、JSON Lines、CSV。每行或每条 CSV 记录作为一份独立奖品。</p>
+      <label>粘贴奖品数据<textarea id="prizeText" rows="8" placeholder='{"code":"A001","name":"礼品卡"}'></textarea></label>
+      <div class="or-line"><span>或</span></div>
+      <label class="file-input">选择 TXT / CSV 文件<input id="prizeFile" type="file" accept=".txt,.csv,.jsonl,text/plain,text/csv"></label>
+      <div id="importPreview" class="preview-box muted">输入数据后点击“检查数据”</div>
+      <div id="importError" class="form-error"></div>
+      <div class="dialog-actions"><button type="button" id="previewImportBtn" class="secondary">检查数据</button><button id="commitImportBtn" class="primary" type="submit" disabled>确认导入</button></div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast hidden"></div>
+  <script src="/static/admin.js?v=20260731-5" defer></script>
+</body>
+</html>
