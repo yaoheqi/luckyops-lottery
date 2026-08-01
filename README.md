@@ -51,6 +51,11 @@ Browser
 
 ## 一键部署
 
+仓库内提供可重复执行的一键脚本：
+
+- Windows / Docker Desktop：双击 `scripts/start-windows.bat`，或在终端执行 `scripts\\start-windows.bat up`。支持 `stop`、`down`、`restart`、`status`、`logs`。
+- Ubuntu / 生产环境：先确保 Docker Engine、Compose v2 和 Caddy 已安装，再执行 `chmod +x scripts/deploy-ubuntu.sh && ./scripts/deploy-ubuntu.sh`。脚本首次运行会创建权限为 `600` 的 `.env`，并用 `openssl` 自动生成随机密钥；支持同样的运维参数。
+
 1. 创建环境配置：
 
    ```powershell
