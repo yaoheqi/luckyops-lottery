@@ -75,7 +75,14 @@
       <div class="dialog-actions"><button type="button" id="previewImportBtn" class="secondary">检查数据</button><button id="commitImportBtn" class="primary" type="submit" disabled>确认导入</button></div>
     </form>
   </dialog>
+  <dialog id="confirmDialog" class="confirm-dialog" aria-labelledby="confirmTitle" aria-describedby="confirmMessage">
+    <div class="dialog-content">
+      <div class="dialog-header"><div><span class="eyebrow">操作确认</span><h2 id="confirmTitle">请确认操作</h2></div><button type="button" class="close-btn" id="confirmCloseBtn" aria-label="取消">×</button></div>
+      <p id="confirmMessage" class="confirm-message"></p>
+      <div class="dialog-actions"><button type="button" class="secondary" id="confirmCancelBtn">取消</button><button type="button" class="primary" id="confirmOkBtn">确认</button></div>
+    </div>
+  </dialog>
   <div id="toast" class="toast hidden"></div>
-  <script src="/static/admin.js?v=20260731-5" defer></script>
+  <script src="/static/admin.js?v=20260805-1" defer></script>
 </body>
 </html>

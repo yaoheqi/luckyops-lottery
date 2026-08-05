@@ -112,6 +112,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--green); box-shad
 dialog { width: min(680px, calc(100% - 32px)); max-height: calc(100vh - 32px); padding: 0; border: 0; border-radius: 8px; box-shadow: 0 24px 70px rgba(16, 29, 24, .25); }
 dialog::backdrop { background: rgba(15, 25, 21, .55); }
 .detail-dialog { width: min(900px, calc(100% - 32px)); }
+.confirm-dialog { width: min(480px, calc(100% - 32px)); }
 .dialog-content { padding: 26px; overflow: auto; }
 .dialog-header { margin-bottom: 22px; }
 .dialog-header h2 { margin-top: 4px; font-size: 1.35rem; }
@@ -119,6 +120,7 @@ dialog::backdrop { background: rgba(15, 25, 21, .55); }
 .span-2 { grid-column: span 2; }
 .dialog-actions { justify-content: flex-end; margin-top: 22px; }
 .helper { color: var(--muted); font-size: .86rem; line-height: 1.55; }
+.confirm-message { margin: 0; color: var(--ink); line-height: 1.7; }
 .file-input { padding: 15px; border: 1px dashed #aebbb5; border-radius: 6px; background: var(--canvas); }
 .file-input input { min-height: auto; padding: 0; border: 0; background: transparent; }
 .or-line { display: flex; align-items: center; gap: 10px; margin: 14px 0; color: var(--muted); font-size: .75rem; }

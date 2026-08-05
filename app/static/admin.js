@@ -68,6 +68,30 @@ function toast(message) {
   toast.timer = setTimeout(() => node.classList.add("hidden"), 2600);
 }
 
+function confirmAction(message, title = "请确认操作") {
+  const dialog = $("#confirmDialog");
+  const okButton = $("#confirmOkBtn");
+  const cancelButton = $("#confirmCancelBtn");
+  const closeButton = $("#confirmCloseBtn");
+  $("#confirmTitle").textContent = title;
+  $("#confirmMessage").textContent = message;
+  return new Promise((resolve) => {
+    let settled = false;
+    const finish = (value) => {
+      if (settled) return;
+      settled = true;
+      if (dialog.open) dialog.close();
+      resolve(value);
+    };
+    okButton.onclick = () => finish(true);
+    cancelButton.onclick = () => finish(false);
+    closeButton.onclick = () => finish(false);
+    dialog.oncancel = () => finish(false);
+    dialog.onclose = () => finish(false);
+    dialog.showModal();
+  });
+}
+
 function formatDate(value) {
   return value ? new Intl.DateTimeFormat("zh-CN", { dateStyle: "medium", timeStyle: "short" }).format(new Date(value)) : "—";
 }
@@ -208,11 +232,11 @@ document.addEventListener("click", async (event) => {
   const importId = event.target.dataset.import;
   if (importId) openImport(importId);
   const publishId = event.target.dataset.publish;
-  if (publishId && confirm("发布后将不能继续导入奖品，确认发布？")) {
+  if (publishId && await confirmAction("发布后将不能继续导入奖品，确认发布？", "发布活动")) {
     try { await api(`/api/admin/campaigns/${publishId}/publish`, { method: "POST" }); await loadCampaigns(); await openDetail(publishId); toast("活动已发布，可以分享参与链接"); } catch (err) { toast(err.message); }
   }
   const drawId = event.target.dataset.draw;
-  if (drawId && confirm("将立即结束活动并随机分配奖品，确认开奖？")) {
+  if (drawId && await confirmAction("将立即结束活动并随机分配奖品，确认开奖？", "立即开奖")) {
     try { await api(`/api/admin/campaigns/${drawId}/draw`, { method: "POST" }); await loadCampaigns(); await openDetail(drawId); toast("开奖完成"); } catch (err) { toast(err.message); }
   }
   const copySlug = event.target.dataset.copyLink;
@@ -240,8 +264,7 @@ $("#newCampaignBtn").addEventListener("click", () => { $("#createForm").reset();
 $("#refreshBtn").addEventListener("click", () => loadCampaigns().catch((err) => toast(err.message)));
 $("#clearDataBtn").addEventListener("click", async () => {
   if (!state.campaigns.length) return toast("当前没有可清空的数据");
-  if (!confirm(`将永久删除 ${state.campaigns.length} 个活动及其全部奖品和参与记录，确认继续？`)) return;
-  if (prompt("此操作无法恢复，请输入“清空”确认") !== "清空") return toast("已取消清空");
+  if (!await confirmAction(`将永久删除 ${state.campaigns.length} 个活动及其全部奖品和参与记录，此操作无法恢复，确认继续？`, "清空全部数据")) return;
   try {
     const response = await api("/api/admin/data", { method: "DELETE" });
     const result = await response.json();
@@ -284,7 +307,7 @@ $("#importForm").addEventListener("submit", async (event) => {
     $("#importDialog").close();
     let published = false;
     let publishError = "";
-    if (confirm(`已导入 ${result.imported_count} 份奖品，是否立即发布活动？`)) {
+    if (await confirmAction(`已导入 ${result.imported_count} 份奖品，是否立即发布活动？`, "立即发布活动")) {
       try { await api(`/api/admin/campaigns/${campaignId}/publish`, { method: "POST" }); published = true; }
       catch (err) { publishError = err.message; }
     }
